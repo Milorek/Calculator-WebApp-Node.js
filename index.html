@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
+</head>
+ <body style="background: rgb(255, 255, 255);">
+   <div class = 'display'>
+     <div><p id='history'></p></div>
+     <div><p id='paragraph'>0</p></div>
+      
+   </div>
+
+   <div class = 'buttons'>
+      <button class = 'NumButt'>1</button>
+      <button class = 'NumButt'>2</button>
+      <button class = 'NumButt'>3</button>
+      <button class = 'OpButt'>+</button>
+      <button class = 'OpButt'>-</button>
+  
+      <button class = 'NumButt'>4</button>
+      <button class = 'NumButt'>5</button>
+      <button class = 'NumButt'>6</button>
+      <button class = 'OpButt'>x</button>
+      <button class = 'OpButt'>/</button>
+      
+      <button class = 'NumButt'>7</button>
+      <button class = 'NumButt'>8</button>
+      <button class = 'NumButt'>9</button>
+      <button class = 'NumButt'>0</button>
+      <button class = 'OpButt'>=</button>
+  </div>
+    
+    
+
+  <script>
+    const numberButtons = document.querySelectorAll('.NumButt');
+    const operationButtons = document.querySelectorAll('.OpButt');
+    const pp = document.getElementById('paragraph');
+    const ph = document.getElementById('history');
+    var a;
+    var b;
+    numberButtons.forEach(button => {
+      button.addEventListener("click", ()=>
+      {
+        if(pp.innerHTML.length > 40)
+          pp.innerHTML = 'Error';
+        else if(pp.innerHTML == '0' || pp.innerHTML == 'Error')
+          pp.innerHTML = button.textContent;
+        else
+          pp.innerHTML += button.textContent;
+          
+      })
+    })
+
+    operationButtons.forEach(button => 
+    {
+      button.addEventListener("click", ()=>
+      {
+        if(button.textContent == '=')
+        {
+          var form = ph.innerHTML.toString();
+          b = Number(pp.innerHTML);
+          switch(form.charAt(form.length-1))
+          {
+            case '-':
+              a = a - b;
+              break;
+            case '+':
+              a = a + b;
+              break;
+            case '/':
+              a = a / b;
+              break;
+            case 'x':
+              a = a * b;
+              break;
+          }
+          if(form.charAt(form.length-1) != '=')
+          {
+            ph.innerHTML += (' ' + pp.innerHTML + ' =');
+            pp.innerHTML = a;
+          }
+          else
+          {
+            ph.innerHTML = null;
+            pp.innerHTML = '0';
+            a=0;
+            b=0;
+          }
+        }
+        else
+        {
+          a = Number(pp.innerHTML);
+          ph.innerHTML = pp.innerHTML + ' ' + button.textContent;
+          pp.innerHTML = '0';
+        }
+        
+        
+        
+      })
+    })
+
+    
+
+    /*
+    const p = document.getElementById('paragraph');
+    p.innerHTML = window.api.readFile('./preload.js');
+    */
+  </script>
+  <style>
+  
+    .display {
+      margin: 4px;
+      border: 2px solid #161515;
+      border-radius: 10px;
+      text-align: right;
+      line-height: 20px;
+      font-size: 40px;
+      height: 200px;
+      
+      display: grid;
+      grid-template-rows: 50%;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      
+    }
+
+    
+    button {
+      height: auto;
+      width: auto;
+      margin: 2px;
+      font-size: x-large;
+    }
+
+    .NumButt {
+      font-weight: bold;
+    }
+
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+      justify-content: center;
+      flex: 1;
+      
+    }
+  
+  </style>
+</body>
+ </html>
